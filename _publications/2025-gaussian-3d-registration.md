@@ -14,5 +14,6 @@ authors:
 - Zhiqiang Xu
 - Wenjia Meng
 - Renmin Han
-links: {}
+links:
+  Paper: https://doi.org/10.1609/aaai.v39i1.32103
 ---

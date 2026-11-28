@@ -17,5 +17,6 @@ authors:
 - Xin Gao
 - Fa Zhang
 - Renmin Han
-links: {}
+links:
+  Paper: https://doi.org/10.1002/advs.202519098
 ---

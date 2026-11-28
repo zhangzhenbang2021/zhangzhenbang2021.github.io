@@ -15,5 +15,6 @@ authors:
 - Haythem El-Messiry
 - Zhiqiang Xu
 - Renmin Han
-links: {}
+links:
+  Paper: https://proceedings.neurips.cc/paper_files/paper/2025/hash/b9ecf4d84999a61783c360c3782e801e-Abstract-Conference.html
 ---

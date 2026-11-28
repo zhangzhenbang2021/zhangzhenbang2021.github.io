@@ -16,5 +16,6 @@ authors:
 - Fa Zhang
 - Fei Sun
 - Renmin Han
-links: {}
+links:
+  Paper: https://doi.org/10.1093/gigascience/giae076
 ---

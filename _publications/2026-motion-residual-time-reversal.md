@@ -14,5 +14,6 @@ authors:
 - Haythem El-Messiry
 - Renmin Han
 - Zhiqiang Xu
-links: {}
+links:
+  Paper: https://proceedings.mlr.press/v306/zhang26z.html
 ---

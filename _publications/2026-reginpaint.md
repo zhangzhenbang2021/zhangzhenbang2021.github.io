@@ -15,5 +15,6 @@ authors:
 - Haythem El-Messiry
 - Zhiqiang Xu
 - Renmin Han
-links: {}
+links:
+  Paper: https://doi.org/10.1093/bioinformatics/btag329
 ---
