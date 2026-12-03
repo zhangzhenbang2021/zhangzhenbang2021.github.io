@@ -23,8 +23,8 @@ short_bio: >-
     inconsistent visual observations by modeling visual degradation and developing reconstruction methods that preserve structure.
   </p>
   <p>
-    My current research focuses on foundational questions in LLM and MLLM post-training, visual generative modeling,
-    and reinforcement learning.
+    My current research focuses on foundational questions in post-training and inference for LLMs, MLLMs,
+    and visual generative models, as well as reinforcement learning.
   </p>
 
 portrait_url: /assets/images/photos/me3.jpg
