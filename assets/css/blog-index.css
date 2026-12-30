@@ -51,6 +51,15 @@ body[data-page="blog"] .navbar .active > .nav-link { color: var(--site-link) !im
 .blog-entry p { color: var(--site-text); line-height: 1.65; text-wrap: pretty; }
 .blog-read { font-weight: 700; }
 .blog-entry img { width: 26%; height: auto; mix-blend-mode: multiply; }
+.blog-entry .blog-banner {
+    display: block;
+    width: min(100%, 43rem);
+    aspect-ratio: 4.7;
+    object-fit: cover;
+    object-position: center 54%;
+    margin: 0 auto 1.4rem;
+    opacity: .78;
+}
 html[data-theme="dark"] .blog-entry img {
     mix-blend-mode: screen;
     filter: invert(1) hue-rotate(180deg);

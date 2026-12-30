@@ -16,6 +16,9 @@ minimal_scripts: true
   <article>
     <a class="blog-entry" href="{{ entry.url | remove: '.html' | relative_url }}" aria-labelledby="post-{{ forloop.index }}">
       <div>
+        {% if entry.banner %}
+        <img class="blog-banner" src="{{ entry.banner | relative_url }}" alt="" width="1440" height="480">
+        {% endif %}
         <div class="blog-meta">
           <time datetime="{{ entry.blog_date }}">{{ entry.blog_date | date: "%B %-d, %Y" }}</time>
           {% if entry.topic %}<span>{{ entry.topic | escape }}</span>{% endif %}

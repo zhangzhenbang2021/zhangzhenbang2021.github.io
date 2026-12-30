@@ -6,7 +6,7 @@ navbar_title: Blog
 blog_post: true
 blog_date: "2026-12-30"
 topic: Physical AI
-cover: /assets/images/physical-ai/instrument-studies.webp
+banner: /assets/images/physical-ai/measurement-banner.webp
 summary: "Can each experiment teach an AI agent how to design the next one? A closer look at how agents choose where to scan, check uncertain results, and carry experience from one instrument to another."
 description: "Zhenbang Zhang’s research vision for AI agents that learn through active observation, multimodal perception, tool use, and feedback from industrial instruments, scientific experiments, and physical interaction."
 container_class: container-xl
@@ -16,13 +16,19 @@ minimal_scripts: true
 ---
 
 <div class="instrument-sketches" aria-hidden="true">
-  <div class="instrument-pair">
-    <span class="microscope"></span>
-    <span class="tomograph"></span>
-  </div>
-  <div class="instrument-pair">
-    <span class="processor"></span>
-    <span class="manipulator"></span>
+  <div class="measurement-loop">
+    <svg class="signal-out" viewBox="0 0 240 24" fill="none">
+      <path d="M0 12h58l4-4 5 8 6-13 6 18 6-13 5 6 4-2h146"/>
+      <circle cx="26" cy="12" r="2.5"/>
+      <path d="m157 8 6 4-6 4m9-8 6 4-6 4"/>
+      <circle cx="213" cy="12" r="2.5"/>
+    </svg>
+    <svg class="signal-back" viewBox="0 0 240 24" fill="none">
+      <path d="M0 12h240m-160-4-6 4 6 4m-9-8-6 4 6 4"/>
+      <circle cx="26" cy="12" r="2.5"/>
+      <circle cx="213" cy="12" r="2.5"/>
+      <path d="M141 10v4m6-6v8m6-10v12m6-14v16m6-13v10m6-8v6m6-5v4"/>
+    </svg>
   </div>
 </div>
 
@@ -193,6 +199,15 @@ minimal_scripts: true
     });
     select(0);
     tabs.hidden = false;
+
+    // Align the return signal with the space below the active example.
+    if ('ResizeObserver' in window) {
+      var hero = document.querySelector('.physical-ai .connectomics-hero');
+      var sketches = document.querySelector('.instrument-sketches');
+      new ResizeObserver(function () {
+        sketches.style.setProperty('--hero-height', hero.offsetHeight + 'px');
+      }).observe(hero);
+    }
 
     function reveal(hash) {
       var target = document.getElementById(hash.slice(1));
