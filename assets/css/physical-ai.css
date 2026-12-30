@@ -1,0 +1,161 @@
+/* Share the Connectomics research view, with a quieter background for the survey. */
+body[data-page="physical-ai"] {
+    --survey-muted: #50616e;
+    --survey-rule: #93aab9;
+    --survey-grid: rgba(35, 100, 136, .055);
+    --survey-glow: rgba(113, 186, 213, .15);
+    --connectomics-panel: rgba(255, 255, 255, .9);
+    --connectomics-panel-strong: rgba(255, 255, 255, .94);
+    --connectomics-panel-soft: rgba(245, 249, 251, .88);
+}
+
+html[data-theme="dark"] body[data-page="physical-ai"] {
+    --survey-muted: #b4c4cf;
+    --survey-rule: #697d8a;
+    --survey-grid: rgba(154, 200, 220, .045);
+    --survey-glow: rgba(40, 131, 165, .12);
+    --connectomics-panel: rgba(20, 28, 35, .94);
+    --connectomics-panel-strong: rgba(21, 29, 36, .96);
+    --connectomics-panel-soft: rgba(29, 40, 49, .92);
+}
+
+body.bg-light[data-page="physical-ai"] {
+    background:
+        linear-gradient(var(--survey-grid) 1px, transparent 1px) center top / 36px 36px,
+        linear-gradient(90deg, var(--survey-grid) 1px, transparent 1px) center top / 36px 36px,
+        radial-gradient(ellipse at top left, var(--survey-glow), transparent 62%),
+        var(--site-bg) !important;
+    background-attachment: fixed !important;
+}
+
+body[data-page="physical-ai"] .navbar .active > .nav-link,
+.physical-ai :is(.connectomics-index, .connectomics-kicker) {
+    color: var(--site-link) !important;
+}
+
+.physical-ai :is(.connectomics-hero p, .connectomics-summary-text em, .footnotes) {
+    color: var(--survey-muted);
+}
+
+.physical-ai .connectomics-hero h1 { text-wrap: balance; }
+.physical-ai .connectomics-hero p { max-width: 800px; }
+.physical-ai .connectomics-hero strong { color: var(--site-text); }
+
+.physical-ai .connectomics-tags a {
+    color: var(--site-link);
+    background: var(--site-surface-soft);
+    border: 1px solid var(--site-border);
+    border-radius: 999px;
+    font-size: .87rem;
+    padding: .25rem .7rem;
+}
+
+.physical-ai .connectomics-tags a:hover { border-color: currentColor; }
+.physical-ai :focus-visible { outline: 2px solid var(--site-link); outline-offset: 2px; }
+.physical-ai summary:focus-visible { outline-offset: -3px; }
+.physical-ai :is(details, li, sup), .physical-ai { scroll-margin-top: 5rem; }
+.physical-ai .survey-body { padding: 1.2rem 2rem 1.5rem 3.9rem; }
+.physical-ai .survey-body p { padding: 0; text-wrap: pretty; }
+.physical-ai .survey-body p + p { margin-top: .95rem; }
+.physical-ai .survey-body a:not(.footnote) { text-decoration: underline; text-underline-offset: .15em; }
+.physical-ai .footnotes::before { display: none; }
+.physical-ai .footnotes h2 { font-size: 1rem; margin: 0 0 .65rem; }
+.physical-ai .footnotes li:target { background: var(--survey-glow); }
+.physical-ai .footnotes a { overflow-wrap: anywhere; }
+
+/* The branches read left to right on desktop and top to bottom on a phone. */
+.measurement-flow {
+    margin: 1.45rem 0 1.25rem;
+    text-align: center;
+    line-height: 1.48;
+    break-inside: avoid;
+}
+
+.measurement-flow figcaption { font-weight: 700; }
+.measurement-flow figcaption::after {
+    content: "";
+    display: block;
+    height: .85rem;
+    width: 1px;
+    margin: .4rem auto 0;
+    background: var(--survey-rule);
+}
+
+.measurement-flow ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    list-style: none;
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.measurement-flow ul::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(100% / 6) auto;
+    border-top: 1px solid var(--survey-rule);
+}
+
+.measurement-flow li {
+    color: var(--survey-muted);
+    font-size: .93rem;
+    padding: 0 .9rem;
+    text-wrap: balance;
+}
+
+.measurement-flow li::before {
+    content: "";
+    display: block;
+    height: .85rem;
+    width: 1px;
+    margin: 0 auto .4rem;
+    background: var(--survey-rule);
+}
+
+.measurement-flow strong {
+    display: block;
+    font-size: .97rem;
+    color: var(--site-link);
+    margin-bottom: .2rem;
+}
+
+@media (max-width: 760px) {
+    .physical-ai .survey-body { padding: 1.1rem 1.4rem 1.35rem; }
+    .measurement-flow { text-align: left; }
+    .measurement-flow ul { display: block; margin: .6rem 0 0 .3rem; }
+    .measurement-flow figcaption::after, .measurement-flow ul::before { display: none; }
+    .measurement-flow li {
+        position: relative;
+        padding: 0 0 .75rem 1.35rem;
+        text-wrap: pretty;
+    }
+    .measurement-flow li::before {
+        position: absolute;
+        width: .88rem;
+        height: 100%;
+        top: 0;
+        left: 0;
+        margin: 0;
+        border-left: 1px solid var(--survey-rule);
+        background: linear-gradient(var(--survey-rule), var(--survey-rule)) left .7rem / 100% 1px no-repeat;
+    }
+    .measurement-flow li:last-child { padding-bottom: 0; }
+    .measurement-flow li:last-child::before { height: calc(.7rem + 1px); }
+}
+
+@media (max-width: 575.98px) {
+    .physical-ai.connectomics-page { padding: .55rem 0; }
+    .physical-ai .survey-body { padding: 1rem 1rem 1.25rem; }
+    .physical-ai .connectomics-hero { padding: 1.2rem 1rem; }
+    .physical-ai .connectomics-hero p { font-size: 1rem; }
+    .physical-ai .connectomics-tags a { font-size: .82rem; padding: .25rem .55rem; }
+    .physical-ai .connectomics-section summary { gap: .65rem; }
+}
+
+@media print {
+    body.bg-light[data-page="physical-ai"] { background: white !important; padding-top: 0; }
+    body[data-page="physical-ai"] :is(.navbar, .footer, .connectomics-tags) { display: none; }
+    .physical-ai summary { break-after: avoid; }
+    .physical-ai details::details-content { content-visibility: visible; }
+}

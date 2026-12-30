@@ -1,0 +1,142 @@
+---
+layout: default
+title: Physical AI in Science and Industry
+navbar_title: Physical AI
+description: "A survey of industrial inspection, scientific instruments and AI in the field, with Zhenbang Zhang’s research outlook on active perception and continual learning."
+container_class: container-xl
+body_attr: data-page="physical-ai"
+stylesheet: /assets/css/physical-ai.css
+minimal_scripts: true
+---
+
+<main id="overview" class="connectomics-page physical-ai">
+  <header class="connectomics-hero">
+    <div class="connectomics-kicker">Research View</div>
+    <h1>{{ page.title }}</h1>
+    <p><strong>How can AI agents learn what to measure next, when to stop and when to ask an expert?</strong> This question connects industrial inspection, scientific measurement and field operations. It guides Zhenbang Zhang’s research agenda on active perception and continual learning in the physical world.</p>
+    <nav class="connectomics-tags" aria-label="Survey sections">
+      <a href="#industry">Industrial instruments</a>
+      <a href="#science">Scientific instruments</a>
+      <a href="#field">AI in the field</a>
+      <a href="#outlook">Research outlook</a>
+    </nav>
+  </header>
+
+  <article class="connectomics-essay" aria-label="Survey and research outlook">
+      <details id="measurement" class="connectomics-section" open>
+        <summary>
+          <span class="connectomics-index">01</span>
+          <span class="connectomics-summary-text">
+            <strong role="heading" aria-level="2">From observation to decision</strong>
+            <em>How much evidence is enough to act?</em>
+          </span>
+        </summary>
+        <div class="survey-body">
+          <p>A gap in a reconstructed image can come from the object itself, the instrument, or the reconstruction algorithm. A clearer rendering of the same data may still leave all three explanations open. <strong>Active perception</strong> starts with the decision at stake. An agent compares the plausible explanations and asks which observation could distinguish them at an acceptable cost.</p>
+          <figure class="measurement-flow" aria-labelledby="flow-question">
+            <figcaption id="flow-question">What does the available evidence justify?</figcaption>
+            <ul>
+              <li><strong>Decide</strong>Record the conclusion when the evidence supports it.</li>
+              <li><strong>Measure again</strong>Choose a test that can distinguish the remaining explanations.</li>
+              <li><strong>Seek expert review</strong>Flag unresolved cases when the available tests fall short.</li>
+            </ul>
+          </figure>
+          <p>The cost of a second look depends on the setting. Opening a stored image takes computation. Collecting a new one occupies an instrument. Sending a team back to a site takes time in the field. A useful evaluation measures each cost separately while holding the risk of serious errors constant.</p>
+        </div>
+      </details>
+
+      <details id="industry" class="connectomics-section" open>
+        <summary>
+          <span class="connectomics-index">02</span>
+          <span class="connectomics-summary-text">
+            <strong role="heading" aria-level="2">Industrial instruments and quality inspection</strong>
+            <em>How optical inspection, X-ray CT and electrical tests complement one another</em>
+          </span>
+        </summary>
+        <div class="survey-body">
+          <p><strong>Finding a fault.</strong> A circuit board passes optical inspection but fails an electrical test. A known working board can help an engineer check the test fixture first. If the fault follows the original board, industrial X-ray computed tomography (CT) can reveal hidden solder joints. NIST’s chip package dataset includes real scans and simulations with known geometry, which help distinguish internal features from imaging artifacts.<sup id="cite-1"><a class="footnote" aria-label="Reference 1" href="#ref-1">1</a></sup></p>
+          <p><strong>Learning from inspection.</strong> A 132-day study of an electronics production line recorded only boards sent for manual review.<sup id="cite-2"><a class="footnote" aria-label="Reference 2" href="#ref-2">2</a></sup> These records can reveal which alarms lead to unnecessary reviews. Estimating how many defects escape detection also requires independent checks of boards that passed.</p>
+          <p><strong>Choosing the next view.</strong> ActiveInspect selects views, sensor data and reference images from a collection acquired in advance.<sup id="cite-3"><a class="footnote" aria-label="Reference 3" href="#ref-3">3</a></sup> This makes it possible to study how much an agent needs to read. Demonstrating savings in scanner time requires a separate experiment in which the agent influences acquisition.</p>
+        </div>
+      </details>
+
+      <details id="science" class="connectomics-section" open>
+        <summary>
+          <span class="connectomics-index">03</span>
+          <span class="connectomics-summary-text">
+            <strong role="heading" aria-level="2">Scientific instruments and discovery</strong>
+            <em>Where to measure next, and what a measurement can establish</em>
+          </span>
+        </summary>
+        <div class="survey-body">
+          <p><strong>Adaptive acquisition.</strong> SmartEM rapidly scans a specimen, then revisits regions that need a stronger signal. For connectomics samples, the authors report a peak speedup of about sevenfold on a single-beam electron microscope.<sup id="cite-4"><a class="footnote" aria-label="Reference 4" href="#ref-4">4</a></sup> At Brookhaven’s National Synchrotron Light Source II, X-ray scattering results guided the choice of where to probe a polymer film next.<sup id="cite-5"><a class="footnote" aria-label="Reference 5" href="#ref-5">5</a></sup> Both approaches allocate limited instrument time according to the scientific question.</p>
+          <p><strong>Reliable interpretation.</strong> AFMBench evaluates agents on 100 expert-designed atomic force microscopy tasks, 69 of which require multiple tools.<sup id="cite-6"><a class="footnote" aria-label="Reference 6" href="#ref-6">6</a></sup> Even a correctly executed experiment can leave a scientific question unresolved. The A-Lab team reviewed 40 materials it had reported as successfully synthesized and confirmed 36. For the remaining four, X-ray diffraction alone could not distinguish the target from other known phases.<sup id="cite-7"><a class="footnote" aria-label="Reference 7" href="#ref-7">7</a></sup> An agent needs to recognize when another kind of evidence is necessary.</p>
+        </div>
+      </details>
+
+      <details id="field" class="connectomics-section" open>
+        <summary>
+          <span class="connectomics-index">04</span>
+          <span class="connectomics-summary-text">
+            <strong role="heading" aria-level="2">AI in real-world operations</strong>
+            <em>How sensing and action interact outside the laboratory</em>
+          </span>
+        </summary>
+        <div class="survey-body">
+          <p><strong>Field inspection.</strong> An offshore wind project in Guangdong combined autonomous drone flights with a digital model that tracks changes over time.<sup id="cite-8"><a class="footnote" aria-label="Reference 8" href="#ref-8">8</a></sup> A practical research question is whether matching images of the same blade across visits can separate a growing defect from a change in lighting or viewpoint. The relevant outcomes are missed damage and unnecessary return flights.</p>
+          <p><strong>Physical interaction.</strong> A warehouse robot can move an object while trying to sense it. Amazon’s Vulcan robots use force and torque measurements to adjust contact during handling.<sup id="cite-9"><a class="footnote" aria-label="Reference 9" href="#ref-9">9</a></sup> Once an object shifts, the agent must decide which parts of its earlier visual estimate still apply.</p>
+          <p><strong>Deployment over time.</strong> At an ENEOS Materials plant, a reinforcement learning controller underwent an initial 35-day trial on a distillation column. Testing continued after scheduled maintenance before the companies announced adoption.<sup id="cite-10"><a class="footnote" aria-label="Reference 10" href="#ref-10">10</a></sup> How well that controller transfers to different equipment or operating conditions remains an open question.</p>
+        </div>
+      </details>
+
+      <details id="outlook" class="connectomics-section" open>
+        <summary>
+          <span class="connectomics-index">05</span>
+          <span class="connectomics-summary-text">
+            <strong role="heading" aria-level="2">Research direction and outlook</strong>
+            <em>Continually learning agents for physical-world understanding and discovery</em>
+          </span>
+        </summary>
+        <div class="survey-body">
+          <p><strong>Research foundation.</strong> Zhenbang Zhang’s work on <a href="{{ '/connectomics' | relative_url }}">connectomics</a> includes aligning large volumes of electron microscopy data with vEMRec<sup id="cite-11"><a class="footnote" aria-label="Reference 11" href="#ref-11">11</a></sup> and restoring damaged sections with RegInpaint.<sup id="cite-12"><a class="footnote" aria-label="Reference 12" href="#ref-12">12</a></sup> These methods address how to recover structure from imperfect images. The next question is how an agent can tell which parts of a reconstruction need more evidence.</p>
+          <p><strong>Near-term research.</strong> Neural circuit proofreading and industrial defect review pose a common problem. Given a possible break in a connection, should the agent inspect another region, compare a reference, request a measurement or ask a specialist? The proposed comparison would test whether an agent trained in one setting needs less expert guidance in the other at the same critical error rate.</p>
+          <p><strong>Long-term outlook.</strong> An agent could combine data from several instruments to choose the next observation, then use feedback from later tests to refine that choice. This links active perception, multimodal reasoning and continual learning, but introduces a bias. The agent influences which cases ever receive feedback. Independent audits of skipped cases and repeat tests on older tasks can reveal blind spots as products, specimens and instruments change.</p>
+          <p>The goal is to make each new instrument or task easier to learn while preserving reliable performance on familiar ones. In a laboratory, progress would mean more findings that survive independent checks per hour of instrument time. On a production line, it would mean less expert work to qualify a new product without increasing the risk of missed defects.</p>
+        </div>
+      </details>
+  </article>
+
+  <section class="footnotes" aria-labelledby="sources">
+    <h2 id="sources">References</h2>
+    <ol>
+      <li id="ref-1">NIST. <a href="https://catalog.data.gov/dataset/x-ray-computed-tomography-experiments-and-simulations-of-an-advanced-integrated-circuit-pa">X-ray computed tomography experiments and simulations of an advanced integrated circuit package</a>. <i>Research dataset</i> (2026). <a class="reversefootnote" href="#cite-1" aria-label="Back to citation 1">↩</a></li>
+      <li id="ref-2">Pfab, K. et al. <a href="https://doi.org/10.1016/j.dib.2024.110110">Data of automated optical inspection of surface-mounted technology electronic production</a>. <i>Data in Brief</i> (2024). <a class="reversefootnote" href="#cite-2" aria-label="Back to citation 2">↩</a></li>
+      <li id="ref-3">Wang, J. &amp; Wu, M. <a href="https://doi.org/10.3390/s26154932">ActiveInspect: GRPO-optimized multi-sensor evidence selection for industrial defect detection</a>. <i>Sensors</i> (2026). <a class="reversefootnote" href="#cite-3" aria-label="Back to citation 3">↩</a></li>
+      <li id="ref-4">Meirovitch, Y. et al. <a href="https://doi.org/10.1038/s41592-025-02929-3">SmartEM: machine learning-guided electron microscopy</a>. <i>Nature Methods</i> (2026). <a class="reversefootnote" href="#cite-4" aria-label="Back to citation 4">↩</a></li>
+      <li id="ref-5">Tantillo, A. <a href="https://www.bnl.gov/nsls2/newsletter/news.php?a=218852">Automatically steering experiments toward scientific discovery</a>. <i>Brookhaven National Laboratory</i> (2021). <a class="reversefootnote" href="#cite-5" aria-label="Back to citation 5">↩</a></li>
+      <li id="ref-6">Mandal, I. et al. <a href="https://doi.org/10.1038/s41467-025-64105-7">Evaluating large language model agents for automation of atomic force microscopy</a>. <i>Nature Communications</i> (2025). <a class="reversefootnote" href="#cite-6" aria-label="Back to citation 6">↩</a></li>
+      <li id="ref-7">Szymanski, N. J. et al. <a href="https://doi.org/10.1038/s41586-025-09992-y">Author correction: An autonomous laboratory for the accelerated synthesis of inorganic materials</a>. <i>Nature</i> (2026). <a class="reversefootnote" href="#cite-7" aria-label="Back to citation 7">↩</a></li>
+      <li id="ref-8">Yuexiu District, Guangzhou. <a href="https://www.yuexiu.gov.cn/yxdt/bmxx/content/post_9832831.html">Autonomous drone inspection of offshore wind farms</a>. <i>Project acceptance report, in Chinese</i> (2024). <a class="reversefootnote" href="#cite-8" aria-label="Back to citation 8">↩</a></li>
+      <li id="ref-9">Hardesty, L. <a href="https://www.amazon.science/blog/how-amazons-vulcan-robots-use-touch-to-plan-and-execute-motions">How Amazon’s Vulcan robots use touch to plan and execute motions</a>. <i>Amazon Science</i> (2025). <a class="reversefootnote" href="#cite-9" aria-label="Back to citation 9">↩</a></li>
+      <li id="ref-10">ENEOS Materials &amp; Yokogawa Electric. <a href="https://www.yokogawa.com/news/press-releases/2023/2023-03-30/">Adoption of autonomous control at an ENEOS Materials chemical plant</a>. <i>Joint announcement</i> (2023). <a class="reversefootnote" href="#cite-10" aria-label="Back to citation 10">↩</a></li>
+      <li id="ref-11">Zhang, Z. et al. <a href="https://doi.org/10.1002/advs.202519098">vEMRec: High-resolution volume electron microscopy reconstruction based on structure-preserving and high-fidelity 3D alignment</a>. <i>Advanced Science</i> (2026). <a class="reversefootnote" href="#cite-11" aria-label="Back to citation 11">↩</a></li>
+      <li id="ref-12">Zhang, Z. et al. <a href="https://doi.org/10.1093/bioinformatics/btag329">3D registration-guided deformable residual inpainting for ssEM restoration</a>. <i>Bioinformatics</i> (2026). <a class="reversefootnote" href="#cite-12" aria-label="Back to citation 12">↩</a></li>
+    </ol>
+  </section>
+</main>
+
+<script>
+  // Open the relevant section before navigating from the topic links or references.
+  (function () {
+    function reveal(hash) {
+      var target = document.getElementById(hash.slice(1));
+      var section = target && target.closest('details.connectomics-section');
+      if (section) section.open = true;
+    }
+    document.querySelectorAll('.physical-ai a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function () { reveal(link.hash); });
+    });
+    window.addEventListener('hashchange', function () { reveal(location.hash); });
+    reveal(location.hash);
+  })();
+</script>
