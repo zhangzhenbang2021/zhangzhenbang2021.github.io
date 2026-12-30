@@ -2,16 +2,27 @@ body[data-page="physical-ai"] {
     --survey-muted: #50616e;
     --survey-rule: #86acbe;
     --survey-glow: rgba(113, 186, 213, .15);
-    --connectomics-panel: rgba(255, 255, 255, .9);
-    --connectomics-panel-strong: rgba(255, 255, 255, .94);
+    --connectomics-panel: var(--site-surface);
+    --connectomics-panel-strong: var(--site-surface);
+    --paper-sky: #d8e8f2;
+    --paper-mist: #dcece9;
+    background-image:
+        radial-gradient(ellipse 68% 90% at top left, var(--paper-sky), transparent),
+        radial-gradient(ellipse 66% 84% at bottom right, var(--paper-mist), transparent);
 }
 
 html[data-theme="dark"] body[data-page="physical-ai"] {
     --survey-muted: #b4c4cf;
     --survey-rule: #648a9b;
     --survey-glow: rgba(40, 131, 165, .12);
-    --connectomics-panel: rgba(20, 28, 35, .94);
-    --connectomics-panel-strong: rgba(21, 29, 36, .96);
+    --connectomics-panel: #141c23;
+    --connectomics-panel-strong: #151d24;
+    --paper-sky: #1a3041;
+    --paper-mist: #172e32;
+}
+
+@media (min-width: 851px) and (hover: hover) {
+    body[data-page="physical-ai"] { background-attachment: fixed; }
 }
 
 body[data-page="physical-ai"] .navbar .active > .nav-link { color: var(--site-link) !important; }
