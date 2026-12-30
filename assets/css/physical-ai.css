@@ -25,6 +25,75 @@ html[data-theme="dark"] body[data-page="physical-ai"] {
     body[data-page="physical-ai"] { background-attachment: fixed; }
 }
 
+/* The four instrument sketches occupy the margins on wide screens. */
+.instrument-sketches {
+    position: fixed;
+    inset: 3.5rem 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: .27;
+}
+html[data-theme="dark"] .instrument-sketches {
+    mix-blend-mode: screen;
+    filter: invert(1) hue-rotate(180deg);
+    opacity: .25;
+}
+.instrument-pair {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: calc(50% - 470px);
+}
+.instrument-pair span {
+    width: min(85%, 27vh, 17rem);
+    aspect-ratio: 1;
+    background: url("/assets/images/physical-ai/instrument-studies.webp") no-repeat 0 0 / 200%;
+}
+.instrument-pair .processor { background-position: 100% 0; }
+.instrument-pair .tomograph { background-position: 0 100%; }
+.instrument-pair .manipulator { background-position: 100% 100%; }
+.instrument-pair span:last-child { order: 2; }
+.instrument-pair::before {
+    content: "";
+    order: 1;
+    width: 6px;
+    height: min(29vh, 18rem);
+    background:
+        radial-gradient(circle closest-side, #247892 85%, transparent) center / 6px 6px no-repeat,
+        linear-gradient(transparent, #51889e, transparent) center / 1px 100% no-repeat;
+}
+body[data-page="physical-ai"] .footer { position: relative; }
+@media (max-width: 1219px) and (max-resolution: 2dppx) {
+    .instrument-pair span { background-image: url("/assets/images/physical-ai/instrument-studies-small.webp"); }
+}
+@media (max-width: 1219px) {
+    .instrument-sketches { opacity: .38; }
+    html[data-theme="dark"] .instrument-sketches { opacity: .34; }
+}
+@media (max-width: 1120px) {
+    .instrument-sketches {
+        position: static;
+        max-width: 31rem;
+        margin: -.35rem auto .45rem;
+    }
+    .instrument-pair { flex-direction: row; width: 46%; }
+    .instrument-pair span { width: 41%; }
+    .instrument-sketches::before, .instrument-pair::before {
+        content: "";
+        order: 1;
+        flex: 1;
+        height: 1px;
+        background: #6196a8;
+    }
+    .instrument-pair:last-child { order: 2; }
+}
+@media print {
+    .instrument-sketches { display: none; }
+}
+
 body[data-page="physical-ai"] .navbar .active > .nav-link { color: var(--site-link) !important; }
 
 .physical-ai :is(section, figure, details, li, sup), .physical-ai { scroll-margin-top: 5rem; }
