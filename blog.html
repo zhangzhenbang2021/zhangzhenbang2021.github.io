@@ -1,0 +1,33 @@
+---
+layout: default
+title: Blog
+navbar_title: Blog
+description: "Research essays by Zhenbang Zhang on machine learning, scientific discovery, and industrial applications."
+container_class: container-xl
+body_attr: data-page="blog"
+stylesheet: /assets/css/blog-index.css
+minimal_scripts: true
+---
+
+<main class="blog-index">
+  <h1>Blog</h1>
+  {% assign articles = site.pages | where: "blog_post", true | sort: "blog_date" | reverse %}
+  {% for entry in articles %}
+  <article>
+    <a class="blog-entry" href="{{ entry.url | remove: '.html' | relative_url }}" aria-labelledby="post-{{ forloop.index }}">
+      <div>
+        <div class="blog-meta">
+          <time datetime="{{ entry.blog_date }}">{{ entry.blog_date | date: "%B %-d, %Y" }}</time>
+          {% if entry.topic %}<span>{{ entry.topic | escape }}</span>{% endif %}
+        </div>
+        <h2 id="post-{{ forloop.index }}">{{ entry.title | escape }}{% if entry.subtitle %} <span>{{ entry.subtitle | escape }}</span>{% endif %}</h2>
+        <p>{{ entry.summary | escape }}</p>
+        <span class="blog-read">Read article <span aria-hidden="true">→</span></span>
+      </div>
+      {% if entry.cover %}
+      <img src="{{ entry.cover | relative_url }}" alt="" width="768" height="768">
+      {% endif %}
+    </a>
+  </article>
+  {% endfor %}
+</main>

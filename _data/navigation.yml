@@ -8,6 +8,6 @@ pages:
 - name: Connectomics
   url: /connectomics
   strong: true
-- name: Physical AI
-  url: /physical-ai
+- name: Blog
+  url: /blog
   strong: true

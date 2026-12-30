@@ -1,7 +1,13 @@
 ---
 layout: default
-title: Continually Learning Agents for Physical-World Understanding and Discovery
-navbar_title: Physical AI
+title: "What Should an AI Agent Measure Next?"
+subtitle: Continual Learning with Scientific and Industrial Instruments
+navbar_title: Blog
+blog_post: true
+blog_date: "2026-12-30"
+topic: Physical AI
+cover: /assets/images/physical-ai/instrument-studies.webp
+summary: "Can each experiment teach an AI agent how to design the next one? A closer look at how agents choose where to scan, check uncertain results, and carry experience from one instrument to another."
 description: "Zhenbang Zhang’s research vision for AI agents that learn through active observation, multimodal perception, tool use, and feedback from industrial instruments, scientific experiments, and physical interaction."
 container_class: container-xl
 body_attr: data-page="physical-ai"
@@ -22,9 +28,8 @@ minimal_scripts: true
 
 <main id="overview" class="connectomics-page physical-ai">
   <header class="connectomics-hero">
-    <div class="connectomics-kicker">Physical AI <span>Research vision</span></div>
-    <h1>{{ page.title | replace: 'Physical-World', '<span>Physical-World</span>' }}</h1>
-    <p>Can each experiment teach an AI agent how to design the next one?</p>
+    <div class="connectomics-kicker"><a href="{{ '/blog' | relative_url }}">← Blog</a> <span>{{ page.topic }}</span></div>
+    <h1>{{ page.title | escape }} <span>{{ page.subtitle | escape }}</span></h1>
     <p>This research asks how AI agents can learn about the physical world by interacting with it. With incomplete information and limited resources, they must choose what to observe, combine sensor readings, and use scientific and industrial instruments to test hypotheses. Over time, they should learn to conduct scientific experiments and solve industrial problems autonomously.</p>
 
     <figure class="learning-cycle" id="measurement">
