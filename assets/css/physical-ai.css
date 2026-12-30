@@ -1,8 +1,6 @@
-/* Share the Connectomics research view, with a quieter background for the survey. */
 body[data-page="physical-ai"] {
     --survey-muted: #50616e;
     --survey-rule: #86acbe;
-    --survey-grid: rgba(35, 100, 136, .055);
     --survey-glow: rgba(113, 186, 213, .15);
     --connectomics-panel: rgba(255, 255, 255, .9);
     --connectomics-panel-strong: rgba(255, 255, 255, .94);
@@ -11,19 +9,9 @@ body[data-page="physical-ai"] {
 html[data-theme="dark"] body[data-page="physical-ai"] {
     --survey-muted: #b4c4cf;
     --survey-rule: #648a9b;
-    --survey-grid: rgba(154, 200, 220, .045);
     --survey-glow: rgba(40, 131, 165, .12);
     --connectomics-panel: rgba(20, 28, 35, .94);
     --connectomics-panel-strong: rgba(21, 29, 36, .96);
-}
-
-body.bg-light[data-page="physical-ai"] {
-    background:
-        linear-gradient(var(--survey-grid) 1px, transparent 1px) center top / 36px 36px,
-        linear-gradient(90deg, var(--survey-grid) 1px, transparent 1px) center top / 36px 36px,
-        radial-gradient(ellipse at top left, var(--survey-glow), transparent 62%),
-        var(--site-bg) !important;
-    background-attachment: fixed !important;
 }
 
 body[data-page="physical-ai"] .navbar .active > .nav-link { color: var(--site-link) !important; }
@@ -203,7 +191,7 @@ body[data-page="physical-ai"] .navbar .active > .nav-link { color: var(--site-li
 .cycle-return span { max-width: 39rem; margin-inline: auto; }
 
 .physical-ai .connectomics-essay { counter-reset: section; }
-.research-section { padding: 1.65rem 2.25rem 1.8rem; }
+.research-section { padding: 1.8rem clamp(2.25rem, 5vw, 4.5rem) 2rem; }
 .research-section + .research-section { border-top: 1px solid var(--site-border); }
 .research-section h2 {
     margin: 0 0 .85rem;
@@ -220,8 +208,8 @@ body[data-page="physical-ai"] .navbar .active > .nav-link { color: var(--site-li
     color: var(--site-link);
     font: 700 .9rem "Source Code Pro", monospace;
 }
-.research-section p { margin: 0 0 0 2.025rem; text-wrap: pretty; }
-.research-section p + p { margin-top: .65rem; }
+.research-section p { margin: 0 0 0 2.025rem; font-size: 1.05rem; line-height: 1.7; text-wrap: pretty; }
+.research-section p + p { margin-top: .95rem; }
 .research-section a:not(.footnote) { text-decoration: underline; text-underline-offset: .14em; }
 .research-section p.research-aim {
     margin-top: 1.3rem;
@@ -329,13 +317,14 @@ body[data-page="physical-ai"] .navbar .active > .nav-link { color: var(--site-li
     .cycle-tabs button { font-size: clamp(.77rem, 3.4vw, .92rem); padding-inline: .12rem; }
     .cycle-example h3 { font-size: 1.07rem; margin-top: 1rem; }
     .research-section h2 { font-size: 1.17rem; gap: .55rem; }
-    .research-section p { margin-left: 0; line-height: 1.65; }
+    .research-section p { margin-left: 0; font-size: 1rem; line-height: 1.65; }
 }
 
 @media print {
     body.bg-light[data-page="physical-ai"] { background: white !important; padding-top: 0; }
     body[data-page="physical-ai"] :is(.navbar, .footer, .cycle-tabs) { display: none; }
-    .cycle-example, .research-section { break-inside: avoid; }
+    .cycle-example, .research-section p { break-inside: avoid; }
+    .research-section h2 { break-after: avoid; }
     .cycle-example[hidden], .cycle-example[role="tabpanel"] h2 { display: block !important; }
     .physical-ai details::details-content { content-visibility: visible; }
 }
