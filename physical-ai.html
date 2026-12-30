@@ -92,54 +92,37 @@ minimal_scripts: true
     </figure>
   </header>
 
-  <article class="connectomics-essay" aria-label="Research foundations and outlook">
+  <article class="connectomics-essay" aria-label="Research evidence and outlook">
     <section class="research-section" id="foundation">
-      <h2>Is the reconstructed connection real?</h2>
-      <p>A damaged slice of brain tissue can make one neuron look like two. Zhenbang Zhang’s work in <a href="{{ '/connectomics' | relative_url }}">connectomics</a> uses vEMRec to align electron microscopy images<sup id="cite-1"><a class="footnote" href="#ref-1" aria-label="Reference 1">1</a></sup> and RegInpaint to restore damaged regions.<sup id="cite-2"><a class="footnote" href="#ref-2" aria-label="Reference 2">2</a></sup></p>
-      <p>A repair can look convincing even when the connection is uncertain. An agent could trace the branch through neighboring slices and seek an expert’s judgment. <strong>How should that correction change the way it traces the next neuron?</strong></p>
+      <h2>From computational prediction to experimental evidence</h2>
+      <p>In 2023, Google DeepMind’s GNoME team reported 381,000 new crystal structures predicted to be thermodynamically stable.<sup id="cite-1"><a class="footnote" href="#ref-1" aria-label="Reference 1">1</a></sup> To identify which structure actually formed in a sample, a laboratory needs measurements that distinguish it from plausible alternatives.</p>
+      <p>In a 2026 correction, the A-Lab team reported that reanalysis confirmed 36 of the 40 syntheses its autonomous laboratory had classified as successful. For the remaining four, X-ray diffraction alone could not establish whether the target material was present.<sup id="cite-2"><a class="footnote" href="#ref-2" aria-label="Reference 2">2</a></sup> An agent that counts an ambiguous result as a success risks carrying a false assumption into the next experiment. <strong>Recognizing when to seek independent evidence is part of scientific reasoning.</strong></p>
     </section>
 
     <section class="research-section" id="applications">
-      <h2>Learning from instruments and physical interaction</h2>
-      <dl class="research-fields">
-        <div>
-          <dt>Industrial inspection</dt>
-          <dd>Inspection systems already combine optical and X-ray images.<sup id="cite-3"><a class="footnote" href="#ref-3" aria-label="Reference 3">3</a></sup> Feedback can still be incomplete. A 132-day factory dataset recorded only boards flagged for review.<sup id="cite-4"><a class="footnote" href="#ref-4" aria-label="Reference 4">4</a></sup> To learn what it missed, an agent also needs independent checks of boards that passed.</dd>
-        </div>
-        <div>
-          <dt>Scientific discovery</dt>
-          <dd>At Brookhaven, an algorithm chose where to probe a thin film as X-ray measurements came in.<sup id="cite-5"><a class="footnote" href="#ref-5" aria-label="Reference 5">5</a></sup> Could an agent use earlier experiments to find a boundary faster while still exploring regions where a new structure might appear?</dd>
-        </div>
-        <div>
-          <dt>Robotic manipulation</dt>
-          <dd>Amazon’s Vulcan robots sense force and torque through their tools.<sup id="cite-6"><a class="footnote" href="#ref-6" aria-label="Reference 6">6</a></sup> A single touch can reveal a hidden object and move it. Repeated attempts could teach an agent when to trust its last image and when to look again.</dd>
-        </div>
-      </dl>
+      <h2>Active measurement in science and manufacturing</h2>
+      <p>An agent that controls an instrument also shapes the evidence it will learn from. NIST’s CAMEO system used X-ray diffraction to map how crystal structure varied with composition. Searching near the boundaries between phases led the team to a memory material with high optical contrast.<sup id="cite-3"><a class="footnote" href="#ref-3" aria-label="Reference 3">3</a></sup> In semiconductor manufacturing, researchers tested a related strategy on wafer polishing data. The model prioritized direct measurements where it was least certain how quickly polishing removed material.<sup id="cite-4"><a class="footnote" href="#ref-4" aria-label="Reference 4">4</a></sup></p>
+      <p>A similar trade-off arises when expert time is scarce. In an automotive casting study, researchers selected 62 X-ray images for expert review based on the model’s uncertainty. With the same labeling budget, this approach improved accuracy in classifying defect severity by 1.13 percentage points over random selection.<sup id="cite-5"><a class="footnote" href="#ref-5" aria-label="Reference 5">5</a></sup> The comparison covered defects already detected, leaving the rate of missed defects an open question.</p>
     </section>
 
     <section class="research-section" id="outlook">
-      <h2>Learning a new task without forgetting the first</h2>
-      <p>A proposed experiment follows one agent from electron microscopy to industrial CT and back. In a nerve fiber or a solder joint, an apparent gap can reflect a physical break or an imaging artifact.</p>
-      <p>Progress would mean learning to inspect a new product with less expert guidance at the same error rate, then matching the original tracing accuracy on fresh microscopy data. <strong>The long-term aim is for each new instrument to expand what the agent can discover and do.</strong></p>
+      <h2>Transfer and retention in physical systems</h2>
+      <p>The Open X-Embodiment collaboration pooled data from 22 robots and showed that experience from one platform could improve manipulation on another.<sup id="cite-6"><a class="footnote" href="#ref-6" aria-label="Reference 6">6</a></sup> An agent that continues to learn after deployment must also retain earlier skills as it acquires new ones.</p>
+      <p>In a simulation of ten manipulation tasks, the LEGION agent recorded an average forgetting score of zero. Success at closing a drawer rose from 60% to 100%, while success at removing a peg fell from 100% to 60%.<sup id="cite-7"><a class="footnote" href="#ref-7" aria-label="Reference 7">7</a></sup> The average concealed a substantial loss on an individual task.</p>
+      <p class="research-aim"><strong>Research outlook</strong> The central hypothesis is that agents can transfer strategies for resolving uncertainty across scientific and industrial instruments, even when the sensors differ. A direct test would compare agents with and without prior experience at a matched error rate, measuring the instrument time and expert guidance each needs. After every update, the evaluation would revisit earlier tasks and independently audit a sample of cases the agent skipped.</p>
     </section>
   </article>
 
   <details class="footnotes" id="references">
-    <summary id="sources">References and further reading <span>(13)</span></summary>
+    <summary id="sources">References <span>(7)</span></summary>
     <ol>
-      <li id="ref-1">Zhang, Z. et al. <a href="https://doi.org/10.1002/advs.202519098">vEMRec: High-resolution volume electron microscopy reconstruction based on structure-preserving and high-fidelity 3D alignment</a>. <i>Advanced Science</i> (2026). <a class="reversefootnote" href="#cite-1" aria-label="Back to citation 1">↩</a></li>
-      <li id="ref-2">Zhang, Z. et al. <a href="https://doi.org/10.1093/bioinformatics/btag329">3D registration-guided deformable residual inpainting for ssEM restoration</a>. <i>Bioinformatics</i> (2026). <a class="reversefootnote" href="#cite-2" aria-label="Back to citation 2">↩</a></li>
-      <li id="ref-3">Viscom. <a href="https://www.viscom.com/solutions/product-overview/automated-x-ray-inspection-axi/x7056-ii/">X7056-II combined optical and X-ray inspection</a>. <i>Instrument documentation</i>. <a class="reversefootnote" href="#cite-3" aria-label="Back to citation 3">↩</a></li>
-      <li id="ref-4">Pfab, K. et al. <a href="https://doi.org/10.1016/j.dib.2024.110110">Data of automated optical inspection of surface-mounted technology electronic production</a>. <i>Data in Brief</i> (2024). <a class="reversefootnote" href="#cite-4" aria-label="Back to citation 4">↩</a></li>
-      <li id="ref-5">Tantillo, A. <a href="https://www.bnl.gov/nsls2/newsletter/news.php?a=218852">Automatically steering experiments toward scientific discovery</a>. <i>Brookhaven National Laboratory</i> (2021). <a class="reversefootnote" href="#cite-5" aria-label="Back to citation 5">↩</a></li>
-      <li id="ref-6">Hardesty, L. <a href="https://www.amazon.science/blog/how-amazons-vulcan-robots-use-touch-to-plan-and-execute-motions">How Amazon’s Vulcan robots use touch to plan and execute motions</a>. <i>Amazon Science</i> (2025). <a class="reversefootnote" href="#cite-6" aria-label="Back to citation 6">↩</a></li>
-      <li id="ref-7">NIST. <a href="https://catalog.data.gov/dataset/x-ray-computed-tomography-experiments-and-simulations-of-an-advanced-integrated-circuit-pa">X-ray computed tomography experiments and simulations of an advanced integrated circuit package</a>. <i>Research dataset</i> (2026).</li>
-      <li id="ref-8">Wang, J. &amp; Wu, M. <a href="https://doi.org/10.3390/s26154932">ActiveInspect: GRPO-optimized multi-sensor evidence selection for industrial defect detection</a>. <i>Sensors</i> (2026).</li>
-      <li id="ref-9">Meirovitch, Y. et al. <a href="https://doi.org/10.1038/s41592-025-02929-3">SmartEM: machine learning-guided electron microscopy</a>. <i>Nature Methods</i> (2026).</li>
-      <li id="ref-10">Mandal, I. et al. <a href="https://doi.org/10.1038/s41467-025-64105-7">Evaluating large language model agents for automation of atomic force microscopy</a>. <i>Nature Communications</i> (2025).</li>
-      <li id="ref-11">Szymanski, N. J. et al. <a href="https://doi.org/10.1038/s41586-025-09992-y">Author correction: An autonomous laboratory for the accelerated synthesis of inorganic materials</a>. <i>Nature</i> (2026).</li>
-      <li id="ref-12">Yuexiu District, Guangzhou. <a href="https://www.yuexiu.gov.cn/yxdt/bmxx/content/post_9832831.html">Autonomous drone inspection of offshore wind farms</a>. <i>Project acceptance report, in Chinese</i> (2024).</li>
-      <li id="ref-13">ENEOS Materials &amp; Yokogawa Electric. <a href="https://www.yokogawa.com/news/press-releases/2023/2023-03-30/">Adoption of autonomous control at an ENEOS Materials chemical plant</a>. <i>Joint announcement</i> (2023).</li>
+      <li id="ref-1">Merchant, A. et al. <a href="https://doi.org/10.1038/s41586-023-06735-9">Scaling deep learning for materials discovery</a>. <i>Nature</i> 624, 80–85 (2023).&nbsp;<a class="reversefootnote" href="#cite-1" aria-label="Back to citation 1">↩</a></li>
+      <li id="ref-2">Szymanski, N. J. et al. <a href="https://doi.org/10.1038/s41586-025-09992-y">Author correction: An autonomous laboratory for the accelerated synthesis of inorganic materials</a>. <i>Nature</i> 650, E1 (2026).&nbsp;<a class="reversefootnote" href="#cite-2" aria-label="Back to citation 2">↩</a></li>
+      <li id="ref-3">Kusne, A. G. et al. <a href="https://doi.org/10.1038/s41467-020-19597-w">On-the-fly closed-loop materials discovery via Bayesian active learning</a>. <i>Nature Communications</i> 11, 5966 (2020).&nbsp;<a class="reversefootnote" href="#cite-3" aria-label="Back to citation 3">↩</a></li>
+      <li id="ref-4">Han, X. et al. <a href="https://doi.org/10.1109/TSM.2025.3531920">A comparative study of semiconductor virtual metrology methods and novel algorithmic framework for dynamic sampling</a>. <i>IEEE Transactions on Semiconductor Manufacturing</i> 38 (2025).&nbsp;<a class="reversefootnote" href="#cite-4" aria-label="Back to citation 4">↩</a></li>
+      <li id="ref-5">Intxausti, E. et al. <a href="https://doi.org/10.1016/j.aime.2026.100200">Probabilistic defect detection in castings using uncertainty quantification and adaptive retraining via efficient labeling</a>. <i>Advances in Industrial and Manufacturing Engineering</i> 14, 100200. Tables 5 and 7.&nbsp;<a class="reversefootnote" href="#cite-5" aria-label="Back to citation 5">↩</a></li>
+      <li id="ref-6">Open X-Embodiment Collaboration. <a href="https://doi.org/10.1109/ICRA57147.2024.10611477">Open X-Embodiment: Robotic learning datasets and RT-X models</a>. <i>IEEE International Conference on Robotics and Automation</i> 6892–6903 (2024).&nbsp;<a class="reversefootnote" href="#cite-6" aria-label="Back to citation 6">↩</a></li>
+      <li id="ref-7">Meng, Y. et al. <a href="https://doi.org/10.1038/s42256-025-00983-2">Preserving and combining knowledge in robotic lifelong reinforcement learning</a>. <i>Nature Machine Intelligence</i> 7, 256–269 (2025). Table 1.&nbsp;<a class="reversefootnote" href="#cite-7" aria-label="Back to citation 7">↩</a></li>
     </ol>
   </details>
 </main>

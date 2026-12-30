@@ -220,18 +220,20 @@ body[data-page="physical-ai"] .navbar .active > .nav-link { color: var(--site-li
     color: var(--site-link);
     font: 700 .9rem "Source Code Pro", monospace;
 }
-.research-section p, .research-fields { margin: 0 0 0 2.025rem; text-wrap: pretty; }
+.research-section p { margin: 0 0 0 2.025rem; text-wrap: pretty; }
 .research-section p + p { margin-top: .65rem; }
 .research-section a:not(.footnote) { text-decoration: underline; text-underline-offset: .14em; }
-.research-fields > div {
-    display: grid;
-    gap: 1.4rem;
-    grid-template-columns: 10.5rem minmax(0,1fr);
-    align-items: baseline;
+.research-section p.research-aim {
+    margin-top: 1.3rem;
+    padding-top: 1.05rem;
+    border-top: 1px solid var(--site-border);
 }
-.research-fields > div + div { margin-top: 1.15rem; padding-top: 1.15rem; border-top: 1px solid var(--site-border); }
-.research-fields dt { color: var(--site-link); }
-.research-fields dd { margin: 0; }
+.research-aim strong {
+    display: block;
+    color: var(--site-link);
+    font-size: 1.05rem;
+    margin-bottom: .22rem;
+}
 .physical-ai .footnotes::before { display: none; }
 .physical-ai .footnotes { padding: 0 1.25rem; }
 .physical-ai .footnotes summary { font-size: 1rem; font-weight: 700; color: var(--site-text); padding: .85rem 0; }
@@ -246,8 +248,6 @@ body[data-page="physical-ai"] .navbar .active > .nav-link { color: var(--site-li
     .cycle-path li { padding-inline: .34rem; }
     .cycle-path li strong { font-size: .9rem; }
     .cycle-path li span { font-size: .88rem; }
-    .research-fields > div { display: block; }
-    .research-fields dt { margin-bottom: .2rem; }
 }
 
 /* On phones, follow the stages down the left and carry feedback up the right. */
@@ -329,7 +329,7 @@ body[data-page="physical-ai"] .navbar .active > .nav-link { color: var(--site-li
     .cycle-tabs button { font-size: clamp(.77rem, 3.4vw, .92rem); padding-inline: .12rem; }
     .cycle-example h3 { font-size: 1.07rem; margin-top: 1rem; }
     .research-section h2 { font-size: 1.17rem; gap: .55rem; }
-    .research-section p, .research-fields { margin-left: 0; line-height: 1.65; }
+    .research-section p { margin-left: 0; line-height: 1.65; }
 }
 
 @media print {
