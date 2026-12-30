@@ -1,7 +1,9 @@
 /* Share the Connectomics research view, with a quieter background for the survey. */
 body[data-page="physical-ai"] {
     --survey-muted: #50616e;
-    --survey-rule: #93aab9;
+    --survey-rule: #86acbe;
+    --target: #b76224;
+    --tint: #e6f3f8;
     --survey-grid: rgba(35, 100, 136, .055);
     --survey-glow: rgba(113, 186, 213, .15);
     --connectomics-panel: rgba(255, 255, 255, .9);
@@ -11,7 +13,9 @@ body[data-page="physical-ai"] {
 
 html[data-theme="dark"] body[data-page="physical-ai"] {
     --survey-muted: #b4c4cf;
-    --survey-rule: #697d8a;
+    --survey-rule: #648a9b;
+    --target: #f8aa6b;
+    --tint: #203944;
     --survey-grid: rgba(154, 200, 220, .045);
     --survey-glow: rgba(40, 131, 165, .12);
     --connectomics-panel: rgba(20, 28, 35, .94);
@@ -37,125 +41,191 @@ body[data-page="physical-ai"] .navbar .active > .nav-link,
     color: var(--survey-muted);
 }
 
-.physical-ai .connectomics-hero h1 { text-wrap: balance; }
-.physical-ai .connectomics-hero p { max-width: 800px; }
-.physical-ai .connectomics-hero strong { color: var(--site-text); }
-
-.physical-ai .connectomics-tags a {
-    color: var(--site-link);
-    background: var(--site-surface-soft);
-    border: 1px solid var(--site-border);
-    border-radius: 999px;
-    font-size: .87rem;
-    padding: .25rem .7rem;
+.physical-ai .connectomics-hero h1 { text-wrap: balance; margin-bottom: .55rem; }
+.physical-ai .connectomics-hero p {
+    max-width: 740px;
+    line-height: 1.55;
+    text-wrap: pretty;
 }
-
-.physical-ai .connectomics-tags a:hover { border-color: currentColor; }
 .physical-ai :focus-visible { outline: 2px solid var(--site-link); outline-offset: 2px; }
 .physical-ai summary:focus-visible { outline-offset: -3px; }
-.physical-ai :is(details, li, sup), .physical-ai { scroll-margin-top: 5rem; }
-.physical-ai .survey-body { padding: 1.2rem 2rem 1.5rem 3.9rem; }
-.physical-ai .survey-body p { padding: 0; text-wrap: pretty; }
-.physical-ai .survey-body p + p { margin-top: .95rem; }
-.physical-ai .survey-body a:not(.footnote) { text-decoration: underline; text-underline-offset: .15em; }
-.physical-ai .footnotes::before { display: none; }
-.physical-ai .footnotes h2 { font-size: 1rem; margin: 0 0 .65rem; }
-.physical-ai .footnotes li:target { background: var(--survey-glow); }
-.physical-ai .footnotes a { overflow-wrap: anywhere; }
+.physical-ai :is(details, li, sup, #measurement), .physical-ai { scroll-margin-top: 5rem; }
 
-/* The branches read left to right on desktop and top to bottom on a phone. */
-.measurement-flow {
-    margin: 1.45rem 0 1.25rem;
+/* One diagram, with a shared question and a shared outcome. */
+.evidence-map {
+    margin: 1.3rem 0 -.2rem;
+    border-top: 1px solid var(--site-border);
+    padding-top: 1.25rem;
     text-align: center;
-    line-height: 1.48;
-    break-inside: avoid;
+    line-height: 1.4;
 }
 
-.measurement-flow figcaption { font-weight: 700; }
-.measurement-flow figcaption::after {
-    content: "";
+.evidence-map figcaption, .evidence-map .synthesis strong {
     display: block;
-    height: .85rem;
-    width: 1px;
-    margin: .4rem auto 0;
-    background: var(--survey-rule);
-}
-
-.measurement-flow ul {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    list-style: none;
-    position: relative;
-    margin: 0;
-    padding: 0;
-}
-
-.measurement-flow ul::before {
-    content: "";
-    position: absolute;
-    inset: 0 calc(100% / 6) auto;
-    border-top: 1px solid var(--survey-rule);
-}
-
-.measurement-flow li {
-    color: var(--survey-muted);
-    font-size: .93rem;
-    padding: 0 .9rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--site-text);
     text-wrap: balance;
 }
 
-.measurement-flow li::before {
+.evidence-map ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+}
+
+/* The upper and lower branches stay centered on the three examples. */
+.evidence-map ul::before, .evidence-map ul::after {
+    content: "";
+    position: absolute;
+    left: calc(100% / 6);
+    right: calc(100% / 6);
+    height: .95rem;
+    border: solid var(--survey-rule);
+    border-width: 1px 1px 0;
+    border-radius: .55rem .55rem 0 0;
+    pointer-events: none;
+}
+.evidence-map ul::before { top: 0; }
+.evidence-map ul::after { bottom: 0; transform: rotate(180deg); }
+.evidence-map li {
+    display: flex;
+    position: relative;
+    padding: 1.38rem .45rem 1.55rem;
+}
+.evidence-map figcaption::after, .evidence-map .synthesis::before,
+.evidence-map li:nth-child(2)::before, .evidence-map li:nth-child(2)::after {
     content: "";
     display: block;
-    height: .85rem;
     width: 1px;
-    margin: 0 auto .4rem;
+    height: .95rem;
     background: var(--survey-rule);
 }
+.evidence-map figcaption::after { margin: .5rem auto 0; }
+.evidence-map .synthesis::before { margin: 0 auto .55rem; }
+.evidence-map li:nth-child(2)::before, .evidence-map li:nth-child(2)::after {
+    position: absolute;
+    left: 50%;
+    top: 0;
+}
+.evidence-map li:nth-child(2)::after { top: auto; bottom: 0; }
 
-.measurement-flow strong {
-    display: block;
-    font-size: .97rem;
+.evidence-map li a {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: .16rem;
+    color: var(--survey-muted);
+    text-decoration: none;
+    font-size: .95rem;
+}
+.evidence-map .setting {
+    margin-top: .4rem;
     color: var(--site-link);
-    margin-bottom: .2rem;
+    font-size: .88rem;
+    font-weight: 700;
+}
+.evidence-map li strong { font-size: 1.055rem; color: var(--site-text); }
+.evidence-map .synthesis {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    font-size: .91rem;
+    text-decoration: none;
+}
+.evidence-map .synthesis strong { margin-bottom: .24rem; }
+.evidence-map a:hover :is(.setting, span), .evidence-map a:focus-visible .setting {
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
+.evidence-map svg {
+    display: block;
+    width: min(100%, 134px);
+    color: var(--site-link);
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+.evidence-map .paper { fill: var(--site-surface); }
+.evidence-map .tint { fill: var(--tint); }
+.evidence-map .fine { stroke-width: 1.25; opacity: .62; }
+.evidence-map .target { stroke: var(--target); fill: var(--target); }
+.evidence-map .guide { stroke: var(--target); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.evidence-map .accent { stroke: var(--target); stroke-width: 3; }
+
+.physical-ai .connectomics-section summary { padding-block: .97rem; }
+.physical-ai .survey-body { padding: 1.1rem 2.25rem 1.25rem 3.9rem; }
+.physical-ai .survey-body p { padding: 0; text-wrap: pretty; }
+.physical-ai .survey-body p + p { margin-top: .8rem; }
+.physical-ai .survey-body a:not(.footnote) { text-decoration: underline; text-underline-offset: .15em; }
+.physical-ai .footnotes::before { display: none; }
+.physical-ai .footnotes { padding: 0 1.25rem; }
+.physical-ai .footnotes summary { font-size: 1rem; font-weight: 700; color: var(--site-text); padding: .85rem 0; }
+.physical-ai .footnotes summary span { font-weight: 400; color: var(--survey-muted); }
+.physical-ai .footnotes ol { padding-bottom: .75rem; }
+.physical-ai .footnotes li:target { background: var(--survey-glow); }
+.physical-ai .footnotes a { overflow-wrap: anywhere; }
+
+/* On phones, two side rails split and rejoin the paths without shrinking the labels. */
 @media (max-width: 760px) {
-    .physical-ai .survey-body { padding: 1.1rem 1.4rem 1.35rem; }
-    .measurement-flow { text-align: left; }
-    .measurement-flow ul { display: block; margin: .6rem 0 0 .3rem; }
-    .measurement-flow figcaption::after, .measurement-flow ul::before { display: none; }
-    .measurement-flow li {
-        position: relative;
-        padding: 0 0 .75rem 1.35rem;
-        text-wrap: pretty;
+    .physical-ai .survey-body { padding: 1rem 1.4rem 1.3rem; }
+    .evidence-map ul {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, 1fr);
+        margin: 0 auto;
+        max-width: 410px;
     }
-    .measurement-flow li::before {
-        position: absolute;
-        width: .88rem;
-        height: 100%;
-        top: 0;
+    .evidence-map ul::before, .evidence-map ul::after {
         left: 0;
-        margin: 0;
-        border-left: 1px solid var(--survey-rule);
-        background: linear-gradient(var(--survey-rule), var(--survey-rule)) left .7rem / 100% 1px no-repeat;
+        right: auto;
+        height: calc(500% / 6);
+        width: 50%;
+        border-width: 1px 0 0 1px;
+        border-radius: .5rem 0 0;
     }
-    .measurement-flow li:last-child { padding-bottom: 0; }
-    .measurement-flow li:last-child::before { height: calc(.7rem + 1px); }
+    .evidence-map ul::after { left: auto; right: 0; }
+    .evidence-map figcaption::after, .evidence-map .synthesis::before { height: .65rem; }
+    .evidence-map li:nth-child(2)::before, .evidence-map li:nth-child(2)::after { display: none; }
+    .evidence-map li {
+        align-items: center;
+        padding: .8rem 1.25rem;
+        background: linear-gradient(var(--survey-rule),var(--survey-rule)) left center / .7rem 1px no-repeat,
+                    linear-gradient(var(--survey-rule),var(--survey-rule)) right center / .7rem 1px no-repeat;
+    }
+    .evidence-map li a {
+        display: grid;
+        grid-template-columns: 30% 1fr;
+        gap: .1rem .9rem;
+        align-items: center;
+        text-align: left;
+    }
+    .evidence-map svg { grid-row: 1 / 4; }
+    .evidence-map .setting { margin-top: 0; }
 }
 
 @media (max-width: 575.98px) {
     .physical-ai.connectomics-page { padding: .55rem 0; }
     .physical-ai .survey-body { padding: 1rem 1rem 1.25rem; }
-    .physical-ai .connectomics-hero { padding: 1.2rem 1rem; }
+    .physical-ai .connectomics-hero { padding: 1.15rem 1rem; }
     .physical-ai .connectomics-hero p { font-size: 1rem; }
-    .physical-ai .connectomics-tags a { font-size: .82rem; padding: .25rem .55rem; }
     .physical-ai .connectomics-section summary { gap: .65rem; }
+    .evidence-map { margin-top: 1rem; padding-top: .9rem; }
+    .evidence-map li { padding-block: .65rem; }
+    .evidence-map li a { gap: .08rem .6rem; font-size: .87rem; }
+    .evidence-map .setting { font-size: .81rem; }
+    .evidence-map li strong, .evidence-map figcaption, .evidence-map .synthesis strong { font-size: 1rem; }
 }
 
 @media print {
     body.bg-light[data-page="physical-ai"] { background: white !important; padding-top: 0; }
-    body[data-page="physical-ai"] :is(.navbar, .footer, .connectomics-tags) { display: none; }
-    .physical-ai summary { break-after: avoid; }
+    body[data-page="physical-ai"] :is(.navbar, .footer) { display: none; }
+    .evidence-map, .physical-ai .connectomics-section { break-inside: avoid; }
     .physical-ai details::details-content { content-visibility: visible; }
 }
